@@ -1,0 +1,110 @@
+/* General container styling */
+.container {
+    margin-top: 30px;
+    max-width: 900px;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Table Styles */
+.table-responsive {
+    margin-top: 20px;
+}
+
+.table {
+    background-color: #ffffff;
+    border-collapse: collapse;
+    margin: 0 auto;
+    width: 100%;
+    font-size: 16px;
+}
+
+.table th {
+    background-color: #007bff;
+    color: #fff;
+    text-align: center;
+    padding: 12px;
+    border-bottom: 2px solid #ddd;
+}
+
+.table td {
+    text-align: center;
+    vertical-align: middle;
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+.table img {
+    border-radius: 8px;
+    border: 2px solid #ddd;
+}
+
+.table-hover tbody tr:hover {
+    background-color: #f1f1f1;
+}
+
+/* Buttons */
+.btn-outline-primary {
+    border-radius: 5px;
+    padding: 8px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.btn-outline-primary:hover {
+    background-color: #007bff;
+    color: #ffffff;
+}
+
+.btn-warning {
+    padding: 8px 12px;
+    margin-right: 5px;
+}
+
+.btn-danger {
+    padding: 8px 12px;
+}
+
+/* SweetAlert Styling */
+.swal2-popup {
+    font-size: 18px;
+}
+
+.swal2-title {
+    font-weight: bold;
+}
+
+/* Icons */
+.icon-edit {
+    font-size: 18px;
+    color: #fff;
+}
+
+.icon-delete {
+    font-size: 18px;
+    color: #fff;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+    .container {
+        padding: 15px;
+    }
+
+    .table th, .table td {
+        font-size: 14px;
+    }
+
+    .btn {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+
+    .btn-warning, .btn-danger {
+        width: 48%;
+    }
+}

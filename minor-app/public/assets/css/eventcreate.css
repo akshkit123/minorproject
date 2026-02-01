@@ -1,0 +1,66 @@
+/* custom.css */
+
+body {
+    background-color: #f8f9fa; /* Light background color for the body */
+}
+
+.container {
+    margin-top: 40px; /* Top margin for spacing */
+}
+
+.card {
+    background-color: #dc3545; /* Red background color for the card */
+    color: white; /* White text color for better contrast */
+    border: none; /* Remove border for a cleaner look */
+    border-radius: 10px; /* Rounded corners for the card */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+}
+
+.card-header {
+    background-color: #c82333; /* Darker red for the header */
+    color: white; /* Text color in header */
+    font-weight: bold; /* Bold text in header */
+    padding: 15px; /* Padding for the header */
+    border-top-left-radius: 10px; /* Rounded top-left corner */
+    border-top-right-radius: 10px; /* Rounded top-right corner */
+}
+
+.card-body {
+    padding: 20px; /* Padding for the card body */
+}
+
+.form-label {
+    font-weight: bold; /* Bold labels */
+}
+
+.form-control {
+    border: 1px solid #ced4da; /* Custom border color */
+    border-radius: 5px; /* Rounded corners for inputs */
+}
+
+.form-control:focus {
+    border-color: #007bff; /* Change border color on focus */
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.5); /* Shadow on focus */
+}
+
+.btn-primary {
+    background-color: #007bff; /* Custom primary button color */
+    border-color: #007bff; /* Match border color */
+}
+
+.btn-primary:hover {
+    background-color: #0056b3; /* Darker shade on hover */
+    border-color: #0056b3; /* Match border color on hover */
+}
+
+.text-danger {
+    font-size: 0.875rem; /* Slightly smaller error message font */
+    margin-top: 5px; /* Space above error messages */
+}
+
+/* Responsive adjustments */
+@media (max-width: 576px) {
+    .card {
+        margin: 0; /* Remove margin on small screens */
+    }
+}

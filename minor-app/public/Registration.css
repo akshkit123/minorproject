@@ -1,0 +1,28 @@
+body{
+    background-image: url(imggg.jpg);
+    background-size: 100%;
+    background-position-y: -300px;
+    background-repeat: no-repeat;
+}
+.box{
+    height:auto;
+    width:450px;
+    background-color: transparent;
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    box-shadow: 15px 15px 10px black;
+    border: 2px solid white;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    
+}
+.box a{
+  color: black;
+  text-decoration: none;  
+}
+.box a:hover{
+    text-decoration: underline;
+    color: white;
+}

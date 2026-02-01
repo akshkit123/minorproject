@@ -1,0 +1,69 @@
+/* General Styles */
+body {
+    font-family: 'Arial', sans-serif; /* Choose a clean, modern font */
+    background-color: #f8f9fa; /* Light background for a clean look */
+    color: #343a40; /* Dark text for good contrast */
+}
+
+/* Table Styles */
+.table {
+    margin-top: 20px;
+    border-collapse: collapse;
+}
+
+.table thead th {
+    background-color: #007bff; /* Bootstrap primary color */
+    color: white;
+}
+
+.table tbody tr:nth-child(even) {
+    background-color: #f2f2f2; /* Light gray for alternating rows */
+}
+
+.table tbody tr:hover {
+    background-color: #e9ecef; /* Slightly darker on hover */
+}
+
+.table img {
+    border-radius: 5px; /* Rounded corners for images */
+}
+
+/* Button Styles */
+.btn {
+    border-radius: 5px; /* Rounded button corners */
+}
+
+.btn-primary {
+    background-color: #007bff; /* Primary button color */
+    border-color: #007bff;
+}
+
+.btn-warning {
+    background-color: #ffc107; /* Warning button color */
+    border-color: #ffc107;
+}
+
+.btn-danger {
+    background-color: #dc3545; /* Danger button color */
+    border-color: #dc3545;
+}
+
+/* Form Styles */
+form {
+    display: inline; /* Keep forms inline with buttons */
+}
+
+/* Alert Styles */
+.swal2-popup {
+    border-radius: 10px; /* Rounded corners for alerts */
+}
+
+/* Media Queries for Responsiveness */
+@media (max-width: 768px) {
+    .table-responsive {
+        overflow-x: auto; /* Allow horizontal scrolling on smaller screens */
+    }
+}
+.btn:hover {
+    opacity: 0.8; /* Slightly reduce opacity on hover */
+}

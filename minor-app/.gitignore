@@ -1,0 +1,26 @@
+# Laravel (inside minor-app)
+minor-app/vendor
+minor-app/node_modules
+minor-app/public/storage
+minor-app/storage/*.key
+minor-app/storage/framework/cache/*
+minor-app/storage/framework/sessions/*
+minor-app/storage/framework/views/*
+minor-app/storage/logs/*
+minor-app/.env
+minor-app/.env.*
+
+# OS / Editor
+.vscode/
+.idea/
+
+# Documents & media (root files)
+*.pdf
+*.ppt
+*.pptx
+*.doc
+*.docx
+*.mp4
+*.png
+*.jpg
+*.jpeg
