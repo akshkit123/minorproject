@@ -4,10 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Models\Category;
 use App\Models\Event;
-use App\Models\Product;
 use App\Models\User1;
 use Illuminate\Http\Request;
 use App\Models\Cart;
+use Illuminate\Support\Facades\Hash;
 
 class User1Controller extends Controller
 {
@@ -34,10 +34,10 @@ class User1Controller extends Controller
     {
         $request->validate([
             'fullname' => 'required|string|max:255',
-            'username' => 'required|string|max:255|unique:users', // Ensure username is unique
+            'username' => 'required|string|max:255|unique:mongodb.user,username', // Ensure username is unique
             'password' => 'required|min:8|max:12',
             'con_password' => 'required|same:password', // Must match the password
-            'email' => 'required|email|unique:users', // Ensure email is unique
+            'email' => 'required|email|unique:mongodb.user,email', // Ensure email is unique
             'mobileno' => 'required|numeric|digits:10',
             'address' => 'required|string|max:255',
         ]);
@@ -49,7 +49,7 @@ class User1Controller extends Controller
         $table->username = $request->username;
         $table->mobileno = $request->mobileno;
         $table->address = $request->address;
-        $table->password = bcrypt($request->password); // Hash the password before saving
+        $table->password = Hash::make($request->password); // Hash the password before saving
         $table->save();
         return redirect('register')->withSuccess("Registered Success");
     }
@@ -91,19 +91,31 @@ class User1Controller extends Controller
         ]);
 
         if(strcasecmp($request->username,"admin")==0 && strcasecmp($request->password,"admin")==0){
+            session()->put('admin', 'true');
             return redirect('admin');
         }else{
-            $data=User1::where("username",$request->username)
-            ->where("password",$request->password)->first();
+            $data=User1::where("username",$request->username)->first();
 
-if($data!=null){
-        session()->put("user",$data);
-        return redirect("/");
-}else{
-    return back()->withSucces("Invalid username/password");
-}
+            if($data && Hash::check($request->password, $data->password)){
+                session()->put("user",$data);
+                return redirect("/");
+            }else{
+                return back()->with('error', "Invalid username/password");
+            }
         }
-        
-       
-}
+    }
+
+    public function contactSubmit(Request $request) {
+        $request->validate([
+            'name' => 'required',
+            'email' => 'required|email',
+            'subject' => 'required',
+            'message' => 'required',
+        ]);
+
+        // In a real app, you would send an email or save to DB here.
+        // For now, we'll just redirect back with success.
+
+        return back()->withSuccess("Your message has been sent. Thank you!");
+    }
 }

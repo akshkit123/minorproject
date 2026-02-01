@@ -59,6 +59,7 @@
 <!--==========================
     Contact Section
   ============================-->
+@if(!Request::is('contact'))
 <section id="contact" class="section-bg wow fadeInUp">
 
     <div class="container">
@@ -99,7 +100,8 @@
         <div class="form">
             <div id="sendmessage">Your message has been sent. Thank you!</div>
             <div id="errormessage"></div>
-            <form action="" method="post" role="form" class="contactForm">
+            <form action="{{ route('contact.submit') }}" method="post" role="form" class="contactForm">
+                @csrf
                 <div class="form-row">
                     <div class="form-group col-md-6">
                         <input type="text" name="name" class="form-control" id="name" placeholder="Your Name"
@@ -128,6 +130,7 @@
 
     </div>
 </section><!-- #contact -->
+@endif
 
 </main>
 
@@ -158,10 +161,10 @@
                 <div class="col-lg-3 col-md-6 footer-links">
                     <h4>Useful Links</h4>
                     <ul>
-                        <li><a href="/">Home</a></li>
-                        <li><a href="/about">About us</a></li>
-                        <li><a href="/events">Shows & Events</a></li>
-                        <li><a href="/events">Buy Tickets</a></li>
+                        <li><a href="{{ url('/') }}">Home</a></li>
+                        <li><a href="{{ url('/about') }}">About us</a></li>
+                        <li><a href="{{ url('/events') }}">Shows & Events</a></li>
+                        <li><a href="{{ url('/events') }}">Buy Tickets</a></li>
                     </ul>
                 </div>
 

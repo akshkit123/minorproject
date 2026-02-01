@@ -31,7 +31,7 @@
 
                 <div class="card-body">
                     <div class="card-title">
-                        <h2>product</h2>
+                        <h2>Events</h2>
                     </div>
                     <h4 class="card-title">{{ $p_count }}</h4>
                 </div>
