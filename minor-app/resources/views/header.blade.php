@@ -77,27 +77,27 @@
             <nav id="nav-menu-container">
                 <ul class="nav-menu">
                     
-                    <li class="menu"><a href="/">Home</a></li>
-                    <li><a href="/about">About Us</a></li>
-                    <li><a href="/events">Shows & Events</a></li>
-                    <li><a href="/contact#contact">Contact Us Now!</a></li>
-                    <li class="buy-tickets"><a href="/events">Buy Tickets</a></li>
+                    <li class="menu"><a href="{{ url('/') }}">Home</a></li>
+                    <li><a href="{{ url('/about') }}">About Us</a></li>
+                    <li><a href="{{ url('/events') }}">Shows & Events</a></li>
+                    <li><a href="{{ url('/contact#contact') }}">Contact Us Now!</a></li>
+                    <li class="buy-tickets"><a href="{{ url('/events') }}">Buy Tickets</a></li>
                     <li><div id="search">
-                        <form action="search"method="POST">
+                        <form action="{{ url('/search') }}" method="POST">
                             @csrf
                         <button type="submit"></button>
-                        <input type="search" placeholder="Search.."name="search">
+                        <input type="search" placeholder="Search.." name="search">
                         
                     </form>
                     
                     </div></li>
 
                     @if (session()->has('user'))
-                    <li class="buy-tickets"><a href="/logout"><i class="fa-solid fa-right-from-bracket"></i> Logout</li></a></li>
+                    <li class="buy-tickets"><a href="{{ url('/logout') }}"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
 
                     
               @else
-              <li class="buy-tickets"><a href="/login"><i class="fa-solid fa-right-to-bracket"></i> Login</a></li>
+              <li class="buy-tickets"><a href="{{ url('/login') }}"><i class="fa-solid fa-right-to-bracket"></i> Login</a></li>
 
               @endif
                     
@@ -118,7 +118,7 @@
             <p class="mb-5 pb-0 introp">Sat 18 Jan 2025 , D. Y. Patil Stadium:Navi Mumbai</p>
             <a href="https://www.youtube.com/watch?v=bvqoa-qoMno" class="venobox play-btn mb-4" data-vbtype="video"
                 data-autoplay="true"></a>
-            <a href="http://127.0.0.1:8000/detail/66d2f0086abcced10b046402" class="about-btn scrollto">About The Event</a>
+            <a href="{{ url('/events') }}" class="about-btn scrollto">About The Event</a>
         </div>
     </section>
 

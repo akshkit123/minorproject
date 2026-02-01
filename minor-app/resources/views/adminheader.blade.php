@@ -61,23 +61,23 @@
                     
                     
                     <li class="active">
-                        <a href="/admin"> <i class="menu-icon fa-solid fa-gauge-high"></i> Dashboard </a>
+                        <a href="{{ url('/admin') }}"> <i class="menu-icon fa-solid fa-gauge-high"></i> Dashboard </a>
                     </li>
 
                     <li class="active">
-                        <a href="/category"> <i class="menu-icon fa-solid fa-list "></i>Category </a>
+                        <a href="{{ url('/category') }}"> <i class="menu-icon fa-solid fa-list "></i>Category </a>
                     </li>
                     <li class="active">
-                        <a href="/event"> <i class=" menu-icon fa-solid fa-calendar-days "></i>Event</a>
+                        <a href="{{ url('/event') }}"> <i class=" menu-icon fa-solid fa-calendar-days "></i>Event</a>
                     </li>
                     <li class="active">
-                        <a href="/orders"> <i class="menu-icon fa-solid fa-ticket "></i>Booking </a>
+                        <a href="{{ url('/orders') }}"> <i class="menu-icon fa-solid fa-ticket "></i>Booking </a>
                     </li>
                     <li class="active">
-                        <a href="/users"><i class=" menu-icon  fa-solid fa-user "></i>Users </a>
+                        <a href="{{ url('/users') }}"><i class=" menu-icon  fa-solid fa-user "></i>Users </a>
                     </li>
                     <li class="">
-                        <a href="/"> <i class="menu-icon fa-solid fa-right-from-bracket"></i>Logout </a>
+                        <a href="{{ url('/logout') }}"> <i class="menu-icon fa-solid fa-right-from-bracket"></i>Logout </a>
                     </li>
 
                 </ul>

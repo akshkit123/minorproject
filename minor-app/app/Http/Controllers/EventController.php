@@ -113,18 +113,8 @@ class EventController extends Controller
             ]
         );
 
-        if ($request->hasFile('event_pic')) {
-            // Store the file and get its path
-            $validatedData['event_pic'] = $request->file('event_pic')->store('event_pics', 'public');
-        } else {
-            // Default image or handle absence of image
-            $validatedData['event_pic'] = 'img/no_image.jpg'; // Or set it to null or handle as needed
-        }
-
-        
-        //Img code
         $table=Event::find($event->_id);
-        if(isset($request->event_pic)){
+        if($request->hasFile('event_pic')){
             $imgName="event_".time().".".$request->event_pic->extension();
             $request->event_pic->move(public_path('img'),$imgName);
             $table->event_pic=asset('img')."/".$imgName;

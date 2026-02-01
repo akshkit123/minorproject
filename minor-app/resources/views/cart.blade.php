@@ -80,7 +80,7 @@
                     <div class="card-body bg-danger">
                         <p class="text-black">*only COD Avaliable</p>
                         <h4 class="card-title text-white">Total</h4>
-                        <p class="card-text text-black text-bold">₹ {{ $total }}</p>
+                        <p class="card-text text-black text-bold" id="cart-total-display">₹ {{ $total }}</p>
                     </div>
                 </div>
                 @if(count($data) > 0)
@@ -146,7 +146,7 @@
                     // Update the total for the item
                     $('tr[data-id="' + id + '"] td.total').text(response.itemTotal);
                     // Update the cart total
-                    $('.card-text.text-bold').text('₹ ' + response.itemTotal);
+                    $('#cart-total-display').text('₹ ' + response.cartTotal);
                 },
                 error: function (error) {
                     console.log(error);

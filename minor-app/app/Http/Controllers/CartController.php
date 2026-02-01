@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Models\Cart;
 use App\Models\Event;
-use App\Models\Product;
 use Illuminate\Http\Request;
 
 class CartController extends Controller
@@ -24,7 +23,7 @@ class CartController extends Controller
                 ->where('uid', $user->_id)->get();
             return view('cart', compact('data','total','mobileno'));
         } else {
-            return redirect("login")->withSuccess("Login to continue....");
+            return redirect("login")->with('error', "Login to continue....");
         }
     }
 
@@ -37,7 +36,7 @@ class CartController extends Controller
         $product = Event::find($id);
 
         if (!$product) {
-            return back()->withErrors(['Product not found.']);
+            return back()->withErrors(['Event not found.']);
         }
 
         // Check if the cart entry already exists
@@ -71,7 +70,7 @@ class CartController extends Controller
         return redirect('cart');
 
     } else {
-        return redirect("login")->withSuccess("Login to continue....");
+        return redirect("login")->with('error', "Login to continue....");
     }
 }
 
@@ -80,13 +79,15 @@ class CartController extends Controller
 
     public function removeCart($id)
     {
-        $cart = Cart::where("_id", $id)->delete();
+        $user = session()->get('user');
+        $cart = Cart::where("_id", $id)->where('uid', $user->_id)->delete();
         return redirect('cart');
     }
 
     public function orders()
     {
-        $data = Cart::where('status', 1)->get();
+        $user = session()->get('user');
+        $data = Cart::where('status', 1)->where('uid', $user->_id)->get();
         return view('order', compact('data'));
     }
 
@@ -105,13 +106,19 @@ class CartController extends Controller
      
      public function updateQuantity(Request $request)
      {
-         $item = Cart::find($request->id);  // Assuming you're using a Cart model
+         $user = session()->get('user');
+         $item = Cart::where('_id', $request->id)->where('uid', $user->_id)->first();
+
+         if (!$item) {
+             return response()->json(['error' => 'Item not found'], 404);
+         }
+
          $item->qty = $request->qty;
          $item->total = $item->price * $request->qty;  // Correctly calculate the total for the item
          $item->save();
      
-         // Recalculate cart total
-         $cartTotal = Cart::sum('total');  // Sum all item totals in the cart
+         // Recalculate cart total for the current user
+         $cartTotal = Cart::where('uid', $user->_id)->where('status', 0)->sum('total');
      
          return response()->json([
              'itemTotal' => $item->total,   // Send the item's total to the frontend
